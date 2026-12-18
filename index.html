@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAPPY | Personal Finance Manager</title>
+<style>
+:root{--navy:#10243b;--blue:#1e5b91;--line:#d8e1ea;--ink:#182839;--muted:#647589;--green:#e3f5e9;--red:#ffebeb;--gold:#fff3ce}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#10243b,#1d5b8f);color:#fff;padding:22px max(18px,calc((100% - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-size:23px;font-weight:850}.brand span{color:#91d5ff}.tag{font-size:12px;color:#d5e8f7}
+main{max-width:1320px;margin:22px auto;padding:0 16px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit}button{border:0;border-radius:8px;padding:9px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.light{background:#edf3f8;color:#25435e;border:1px solid var(--line)}button.red{background:#fff0f0;color:#a62b2b;border:1px solid #f1cccc}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #21364a08}.card{padding:15px}.label{font-size:12px;color:var(--muted)}.value{font-size:22px;font-weight:850;margin-top:4px}.blue{color:#1267a5}.redtxt{color:#c33d3d}.green{color:#16804a}
+.panel{overflow:hidden;margin-bottom:16px}.panelhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panelhead h2{font-size:16px;margin:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1120px}th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f5f8fb;color:#56677a;text-transform:uppercase;font-size:11px;letter-spacing:.35px}td.money{text-align:right;font-variant-numeric:tabular-nums}.person{font-weight:800;color:#1c527d}.bar{height:6px;background:#edf1f5;border-radius:9px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#e77e89}.pill{padding:3px 8px;border-radius:30px;font-size:11px;font-weight:750}.pill.active{background:var(--gold);color:#8c6200}.pill.done{background:var(--green);color:#16713e}.smallbtn{padding:6px 9px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}.mini{background:#f5f8fb;border-radius:9px;padding:12px}.mini b{display:block;font-size:17px;margin:4px 0}.bajaj{padding:16px}.bajajbar{height:9px;border-radius:20px;background:#edf1f5;overflow:hidden;margin:10px 0}.bajajbar i{display:block;height:100%;background:#ce4b9d}.note{padding:12px 15px;background:#f8fafc;border-top:1px solid var(--line);font-size:12px;color:#637487}
+.status{margin:0 0 14px;padding:10px 13px;background:#eaf5ff;border:1px solid #cde4f8;border-radius:9px;color:#285878;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#071a2c88;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:min(650px,100%);max-height:92vh;overflow:auto;background:white;border-radius:13px;padding:19px}.dialog h2{margin:0 0 14px;font-size:19px}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form label{font-size:12px;color:#536477}.form input,.form select{display:block;width:100%;padding:9px;border:1px solid #cbd6e1;border-radius:7px;margin-top:4px}.endactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.ledger td{font-size:12px}.credit{color:#16804a;font-weight:800}.debit{color:#c13d3d;font-weight:800}footer{text-align:center;color:#607286;font-size:12px;padding:16px 12px 28px;background:#fff;border-top:1px solid var(--line)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:450px){.value{font-size:18px}.form{grid-template-columns:1fr}}
+
+.navtabs{display:flex;gap:8px;max-width:1320px;margin:16px auto 0;padding:0 16px}.navtabs button{border-radius:8px 8px 0 0}.navtabs button.selected{background:#10243b}.page-hidden{display:none}.closed-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.closed-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.closed-card .value{font-size:20px}.status-closed{display:inline-block;background:#e3f5e9;color:#16713e;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}.investment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.investment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.investment-card h3{margin:0 0 10px;color:#1c527d}.investment-card dl{display:grid;grid-template-columns:1fr auto;gap:7px;margin:0}.investment-card dt{color:var(--muted)}.investment-card dd{margin:0;font-weight:700;text-align:right}.closed-table{min-width:1000px}@media(max-width:850px){.closed-cards,.investment-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.closed-cards,.investment-grid{grid-template-columns:1fr}.navtabs{position:sticky;top:0;background:#f2f5f9;z-index:4;padding-top:8px;padding-bottom:8px}}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.founder{font-size:12px;font-weight:950;letter-spacing:1.1px;color:#ffe08a;background:#08213a;padding:7px 11px;border:1px solid #f5d477;border-radius:7px}.clockbox{display:flex;align-items:center;gap:8px;background:#071d32;border:1px solid #4c7798;border-radius:22px;padding:6px 11px;font-size:12px}.clockbox b{font-size:14px;color:#9ff2c3;font-variant-numeric:tabular-nums}.clockbox small{color:#c5d8e7;font-size:9px}.live-dot{width:7px;height:7px;border-radius:50%;background:#43e28c;box-shadow:0 0 8px #43e28c}.footer-founder{display:inline-block;color:#9b6b00;background:#fff2c9;border:1px solid #efd27a;padding:6px 10px;border-radius:6px;letter-spacing:1px;font-size:11px}
+.chappy-brand{font-size:32px;letter-spacing:.5px;font-weight:900;line-height:1.15}
+.chappy-brand .brand-a{color:#9be7b2}
+.manager-tag{font-size:15px;font-weight:700;letter-spacing:.7px;color:#d5e8f7;margin-top:3px}
+.header-right .founder{display:none}
+footer{line-height:1.9} footer .founder-credit{display:inline-block;color:#25435e;font-weight:650;letter-spacing:.15px;margin-top:3px}
+</style></head>
+<body>
+<header><div><div class="brand chappy-brand">CH<span class="brand-a">A</span>PPY</div><div class="tag manager-tag">PERSONAL FINANCE MANAGER</div></div><div class="header-right"><div class="clockbox"><span class="live-dot"></span><span id="indiaDate">--</span><b id="indiaTime">--:--:--</b><small>IST · INDIA</small></div><div class="tag">FINANCIAL YEAR 2026–27 · 1 APR 2026 – 31 MAR 2027</div></div></header>
+<nav class="navtabs"><button id="tabDashboard" class="selected" onclick="showPage('dashboard')">Active accounts</button><button id="tabClosed" class="light" onclick="showPage('closed')">Closed loans &amp; investments</button></nav>
+<main id="dashboardPage">
+<div class="heading"><div><h1>Financial dashboard</h1><div class="muted" id="today"></div></div><div class="actions"><button onclick="openLoan()">＋ Add loan</button><button class="light" onclick="openCredit()">＋ Record credit / adjustment</button><button class="light" onclick="backup()">Export backup</button></div></div>
+<div class="status" id="status">Automatic EMI posting runs when this page is opened. It records due instalments once only and updates the pending balance.</div>
+<section class="cards">
+<div class="card"><div class="label">Total amount borrowed</div><div class="value blue" id="sumTotal">—</div></div>
+<div class="card"><div class="label">Total pending balance</div><div class="value redtxt" id="sumPending">—</div></div>
+<div class="card"><div class="label">Monthly EMI (active loans)</div><div class="value" id="sumEmi">—</div></div>
+<div class="card"><div class="label">EMI transactions this FY</div><div class="value green" id="sumFy">—</div></div>
+</section>
+<section class="panel"><div class="panelhead"><h2>Loan accounts & pending amounts</h2><span class="muted">Remaining months reduce after each posted EMI</span></div><div class="tablewrap"><table><thead><tr><th>Person</th><th>Loan / item</th><th>Borrowed</th><th>Pending</th><th>Monthly EMI</th><th>Next deduction</th><th>Loan end</th><th>Months left</th><th>Paid months</th><th>Account</th><th></th></tr></thead><tbody id="loans"></tbody></table></div><div class="note">The amounts below are initialized from your screenshot. Automated entries begin after 18 Dec 2026, so the displayed pending balances are not deducted again for earlier months. Change the opening balances or next deduction dates using Edit if your latest statement differs.</div></section>
+<div class="grid2">
+<section class="panel"><div class="panelhead"><h2>Person-wise pending & EMI</h2></div><div class="summary" id="people"></div></section>
+<section class="panel"><div class="panelhead"><h2>Bajaj Finserv limit — Samsung + Acer monitor only</h2></div><div class="bajaj"><div class="label">Credit limit</div><div class="value">₹2,50,000.00</div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:13px"><span>Used for Samsung Z Fold 7 + Acer Monitor</span><b id="bajajUsed">—</b></div><div class="bajajbar"><i id="bajajBar"></i></div><div style="display:flex;justify-content:space-between"><span>Available limit</span><b class="green" id="bajajAvail">—</b></div><div class="muted" style="margin-top:10px">Other loans and purchases are excluded from Bajaj usage.</div></div></section>
+</div>
+<section class="panel"><div class="panelhead"><h2>Transaction ledger</h2><span class="muted">Financial year: 1 Apr 2026 – 31 Mar 2027</span></div><div class="tablewrap"><table class="ledger" style="min-width:700px"><thead><tr><th>Date</th><th>Loan / account</th><th>Entry</th><th>Debit</th><th>Credit</th><th>Pending after entry</th><th>Details</th></tr></thead><tbody id="ledger"></tbody></table></div><div class="note">Each automatic EMI posts a DEBIT (money paid) and a CREDIT (loan repayment) on the due date. Both are shown as accounting sides of the same instalment; pending principal decreases once.</div></section>
+</main>
+<main id="closedPage" class="page-hidden">
+ <div class="heading"><div><h1>Closed loans & investments</h1><div class="muted">Historical records · Excluded from active pending balance and EMI calculations</div></div><div class="actions"><button class="light" onclick="backup()">Export backup</button></div></div>
+ <section class="closed-cards">
+  <div class="closed-card"><div class="label">Closed loan accounts</div><div class="value blue">13</div></div>
+  <div class="closed-card"><div class="label">Total amount of closed loans</div><div class="value green">₹ 5,64,017.00</div></div>
+  <div class="closed-card"><div class="label">Closed investments</div><div class="value">3</div></div>
+ </section>
+ <section class="panel"><div class="panelhead"><h2>Closed loans</h2><span class="status-closed">All closed</span></div><div class="tablewrap"><table class="closed-table"><thead><tr><th>Status</th><th>Name</th><th>Registration date</th><th>Registration number</th><th>Financier</th><th>Closed on</th><th>Amount</th><th>Edit</th></tr></thead><tbody id="closedLoans"></tbody><tfoot><tr><th colspan="6" style="text-align:right">Total closed loan amount</th><th id="closedLoanTotal" class="money"></th></tr></tfoot></table></div><div class="note">These historical accounts are kept separately and do not affect active loan balances, monthly EMI totals or automatic EMI posting.</div></section>
+ <section class="panel"><div class="panelhead"><h2>Closed investments</h2><span class="status-closed">Redeemed & cancelled</span></div><div class="investment-grid" id="closedInvestments"></div><div class="note">Investment records are displayed as historical information from the supplied statement.</div></section>
+</main><footer>CHAPPY · PERSONAL FINANCE MANAGER · Stored locally in this browser · Not connected to your bank<br>© 2026 CHAPPY. All rights reserved. &nbsp; | &nbsp; <span class="founder-credit">Founder &amp; Developer: Tarun Banerjee</span> &nbsp; | &nbsp; Terms &amp; Conditions</footer>
+
+<div class="modal" id="loanModal"><div class="dialog"><h2 id="loanTitle">Add loan</h2><form id="loanForm"><div class="form">
+<label>Person<input name="person" required></label><label>Loan / item<input name="name" required></label>
+<label>Original amount (₹)<input name="total" type="number" min="0" step=".01" required></label><label>Current pending amount (₹)<input name="pending" type="number" min="0" step=".01" required></label>
+<label>Monthly EMI (₹)<input name="emi" type="number" min="0" step=".01" required></label><label>Next deduction date<input name="next" type="date" required></label>
+<label>Loan end date<input name="end" type="date" required></label><label>Months remaining<input name="left" type="number" min="0" required></label>
+<label>Total loan months<input name="months" type="number" min="1" required></label><label>Bajaj Finserv purchase?<select name="bajaj"><option value="no">No</option><option value="yes">Yes — count in used limit</option></select></label>
+</div><div class="endactions"><button type="button" class="light" onclick="closeModal('loanModal')">Cancel</button><button>Save loan</button></div></form></div></div>
+<div class="modal" id="creditModal"><div class="dialog"><h2>Record credit / adjustment</h2><form id="creditForm"><div class="form">
+<label>Loan account<select name="loan" id="creditLoan"></select></label><label>Adjustment date<input name="date" type="date" required></label>
+<label>Amount (₹)<input name="amount" type="number" min=".01" step=".01" required></label><label>Type<select name="type"><option value="credit">Credit / repayment received (reduce pending)</option><option value="increase">Increase pending / new charge</option></select></label>
+<label style="grid-column:1/-1">Description<input name="note" placeholder="e.g. extra payment or bank correction"></label>
+</div><div class="endactions"><button type="button" class="light" onclick="closeModal('creditModal')">Cancel</button><button>Save entry</button></div></form></div></div>
+<script>
+const BASELINE='2026-12-18', FY_START='2026-04-01', FY_END='2027-03-31', LIMIT=250000;
+const seed=[
+{id:1,person:'Tarun',name:'Bank of Baroda Car Loan',total:870000,pending:539300,emi:13932,next:'2027-01-10',end:'2030-10-10',left:47,months:84,bajaj:false,paid:37},
+{id:2,person:'Tarun',name:'Samsung Z Fold 7',total:170499,pending:63939,emi:7104,next:'2027-01-02',end:'2027-09-02',left:9,months:24,bajaj:true,paid:15},
+{id:3,person:'Tarun',name:'Projector',total:5166.70,pending:5166.70,emi:900,next:'2027-01-12',end:'2027-06-12',left:6,months:6,bajaj:false,paid:0},
+{id:4,person:'Tarun',name:'Acer Monitor',total:12003,pending:10002,emi:2001,next:'2027-01-02',end:'2027-05-02',left:5,months:6,bajaj:true,paid:1},
+{id:5,person:'Tarun',name:'Kreditbee',total:61630,pending:12326,emi:6163,next:'2026-12-19',end:'2027-02-19',left:2,months:10,bajaj:false,paid:8},
+{id:6,person:'Ashu',name:'Motorola Edge 60 Fussion',total:26088,pending:20653,emi:1087,next:'2027-01-12',end:'2028-06-12',left:19,months:24,bajaj:false,paid:5},
+{id:7,person:'Deena',name:'Personal Loan',total:320000,pending:135287,emi:7487,next:'2027-01-10',end:'2028-10-10',left:22,months:60,bajaj:false,paid:38}
+];
+let db=JSON.parse(localStorage.getItem('aaFinDb')||'null')||{loans:seed,ledger:[],lastRun:BASELINE};let editId=null;
+const money=n=>'₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=s=>new Date(s+'T12:00:00');const fmt=s=>parse(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+function store(){localStorage.setItem('aaFinDb',JSON.stringify(db))}
+function addMonths(date,n){let d=parse(date),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.toISOString().slice(0,10)}
+function autoPost(){
+ const today=indiaDateInput();let posted=0;
+ db.loans.forEach(l=>{
+   let due=l.next;
+   while(due && due<=today && l.left>0 && l.pending>0.00001){
+     let amount=Math.min(+l.emi,+l.pending);
+     l.pending=Math.max(0,+(+l.pending-amount).toFixed(2));l.left=Math.max(0,+l.left-1);l.paid=(+l.paid||0)+1;
+     db.ledger.push({date:due,loanId:l.id,name:l.name,entry:'EMI',debit:amount,credit:amount,pending:l.pending,note:'Automatic scheduled EMI'});
+     posted++;due=addMonths(due,1);
+     if(l.pending<=0.00001)l.left=0;
+   }
+   l.next=due;
+   /* Keep the displayed loan end date in sync with the remaining scheduled instalments. */
+   l.end=(due && l.left>0)?addMonths(due,Math.max(0,l.left-1)):(l.end||today);
+ });
+ db.lastRun=today;store();
+ document.getElementById('status').textContent=posted?`${posted} scheduled EMI instalment(s) posted through ${fmt(today)}. Pending balances have been updated.`:`No new EMI was due today. Next deductions will post automatically when you open this website on or after each due date.`;
+}
+function render(){
+ let total=0,pending=0,emi=0;db.loans.forEach(l=>{total+=+l.total;pending+=+l.pending;if(+l.left>0)emi+=+l.emi});
+ document.getElementById('today').textContent='As of '+fmt(indiaDateInput())+' · FY 2026–27';
+ document.getElementById('sumTotal').textContent=money(total);document.getElementById('sumPending').textContent=money(pending);document.getElementById('sumEmi').textContent=money(emi);
+ let fy=db.ledger.filter(t=>t.entry==='EMI'&&t.date>=FY_START&&t.date<=FY_END).length;document.getElementById('sumFy').textContent=fy+' instalments';
+ document.getElementById('loans').innerHTML=db.loans.map(l=>`<tr><td class="person">${esc(l.person)}</td><td><b>${esc(l.name)}</b></td><td class="money">${money(l.total)}</td><td class="money"><b>${money(l.pending)}</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,(1-l.pending/Math.max(1,l.total))*100))}%"></i></div></td><td class="money">${money(l.emi)}</td><td>${l.next?fmt(l.next):'—'}</td><td>${fmt(l.end)}</td><td><b>${l.left}</b></td><td>${l.paid||0}</td><td><span class="pill ${l.left?'active':'done'}">${l.left?'Active':'Paid off'}</span></td><td><button class="light smallbtn" onclick="editLoan(${l.id})">Edit</button></td></tr>`).join('');
+ let people={};db.loans.forEach(l=>{people[l.person]??={pending:0,emi:0};people[l.person].pending+=+l.pending;if(l.left>0)people[l.person].emi+=+l.emi});
+ document.getElementById('people').innerHTML=Object.entries(people).map(([n,v])=>`<div class="mini"><span>${esc(n)} · Pending balance</span><b>${money(v.pending)}</b><span class="muted">Monthly EMI: ${money(v.emi)}</span></div>`).join('');
+ let used=db.loans.filter(l=>l.bajaj).reduce((a,l)=>a+(+l.total),0);document.getElementById('bajajUsed').textContent=money(used);document.getElementById('bajajAvail').textContent=money(LIMIT-used);document.getElementById('bajajBar').style.width=Math.min(100,used/LIMIT*100)+'%';
+ let entries=db.ledger.filter(t=>t.date>=FY_START&&t.date<=FY_END).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('ledger').innerHTML=entries.length?entries.map(t=>`<tr><td>${fmt(t.date)}</td><td>${esc(t.name)}</td><td>${esc(t.entry)}</td><td class="debit">${t.debit?money(t.debit):'—'}</td><td class="credit">${t.credit?money(t.credit):'—'}</td><td>${money(t.pending)}</td><td>${esc(t.note)}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#718096;padding:20px">No transactions recorded for this financial year yet.</td></tr>';
+}
+
+let closedLoans=JSON.parse(localStorage.getItem('chappyClosedLoans')||'null')||[
+{name:'Yahama Ray ZR',regDate:'13.10.2017',regNo:'TS08FN1504',financier:'Bussan Finance',closedOn:'18.06.2020',amount:58000},
+{name:'Iphone 15 plus',regDate:'14.11.2023',regNo:'400CDDKL327635',financier:'Bajaj Finance',closedOn:'03.07.2025',amount:89900},
+{name:'Samsung Tablet',regDate:'22.02.2024',regNo:'400CDDKV445083',financier:'Bajaj Finance',closedOn:'08.06.2024',amount:24250},
+{name:'Kenstar - Air Cooler',regDate:'30.04.2024',regNo:'4000CDLD843452',financier:'Bajaj Finance',closedOn:'08.06.2024',amount:14400},
+{name:'Yamaha R15 V4',regDate:'10.04.2024',regNo:'149542484',financier:'IDFC Bank',closedOn:'11.08.2025',amount:150832},
+{name:'BPL Tv 55 Inch',regDate:'06.05.2025',regNo:'P400PCD27057926',financier:'Bajaj Finance',closedOn:'21.08.2025',amount:36990},
+{name:'Hair - Air Conditioner',regDate:'06.05.2025',regNo:'P400PCD27076214',financier:'Bajaj Finance',closedOn:'03.06.2025',amount:32038},
+{name:'Apple - Airpods',regDate:'05.03.2025',regNo:'400CDDM5607864',financier:'Bajaj Finance',closedOn:'08.07.2026',amount:17900},
+{name:'Motorola Edge 60 F',regDate:'12.03.2026',regNo:'138083500',financier:'HDFC Credit Card',closedOn:'27.06.2025',amount:24768},
+{name:'Purit Water Filter',regDate:'05.08.2026',regNo:'P400PECI16912759',financier:'Bajaj Finance',closedOn:'26.11.2026',amount:7804},
+{name:'Health Insurance',regDate:'05.08.2025',regNo:'466496993',financier:'HDFC Debit Card',closedOn:'29.11.2026',amount:28278},
+{name:'Iphone 16',regDate:'08.01.2025',regNo:'400CDDM491074',financier:'Bajaj Finance',closedOn:'15.12.2026',amount:74900},
+{name:'Grass Mat',regDate:'02.07.2026',regNo:'P400PVE102949077',financier:'Bajaj Finance',closedOn:'04.08.2026',amount:3957}
+];
+let closedInvestments=JSON.parse(localStorage.getItem('chappyClosedInvestments')||'null')||[
+{provider:'Aditya Birla',type:'Mutual Fund',account:'No. 1049773368',start:'15.08.2025',invested:4000,interest:19,rate:'—',monthly:1000,paid:4,total:4019},
+{provider:'Equitas',type:'RD',account:'UCIC: 9452370',start:'04.06.2025',invested:7000,interest:522,rate:'7.90%',monthly:1000,paid:7,total:7522},
+{provider:'SBI',type:'RD',account:'No. 44153170209',start:'04.06.2025',invested:7000,interest:429,rate:'6.50%',monthly:1000,paid:7,total:7429}
+];
+function showPage(page){const d=page==='dashboard',c=page==='closed';document.getElementById('dashboardPage').classList.toggle('page-hidden',!d);document.getElementById('closedPage').classList.toggle('page-hidden',!c);[['tabDashboard',d],['tabClosed',c]].forEach(([id,on])=>{document.getElementById(id).classList.toggle('selected',on);document.getElementById(id).classList.toggle('light',!on)});if(c)renderClosed();}
+const idFmt=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'}),itFmt=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+function indiaStamp(){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'}).format(new Date())}
+function indiaDateInput(){let a=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};a.forEach(v=>o[v.type]=v.value);return o.year+'-'+o.month+'-'+o.day}
+function tickIndia(){let d=new Date();document.getElementById('indiaDate').textContent=idFmt.format(d);document.getElementById('indiaTime').textContent=itFmt.format(d)}setInterval(tickIndia,1000);tickIndia();
+
+function renderClosed(){const moneyClosed=n=>'₹ '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('closedLoans').innerHTML=closedLoans.map((x,i)=>`<tr><td><span class="status-closed">Closed</span></td><td><b>${esc(x.name)}</b></td><td>${x.regDate}</td><td>${esc(x.regNo)}</td><td>${esc(x.financier)}</td><td>${x.closedOn}</td><td class="money">${moneyClosed(x.amount)}</td><td><button class="light smallbtn" onclick="editClosedLoan(${i})">Edit</button></td></tr>`).join('');document.getElementById('closedLoanTotal').textContent=moneyClosed(closedLoans.reduce((a,x)=>a+x.amount,0));document.getElementById('closedInvestments').innerHTML=closedInvestments.map((x,i)=>`<article class="investment-card"><h3>${esc(x.provider)} · ${esc(x.type)}</h3><div class="muted">${esc(x.account)}</div><dl><dt>Start date</dt><dd>${x.start}</dd><dt>Invested</dt><dd>${moneyClosed(x.invested)}</dd><dt>Interest earned</dt><dd>${moneyClosed(x.interest)}</dd><dt>Interest rate</dt><dd>${x.rate}</dd><dt>Monthly payment</dt><dd>${moneyClosed(x.monthly)}</dd><dt>Payments made</dt><dd>${x.paid}</dd><dt>Total amount</dt><dd>${moneyClosed(x.total)}</dd><dt>Status</dt><dd><span class="status-closed">Redeemed & Cancelled</span></dd></dl><button class="light smallbtn" style="margin-top:12px" onclick="editClosedInvestment(${i})">Edit</button></article>`).join('');}
+
+function editClosedLoan(i){let x=closedLoans[i],ks=['name','regDate','regNo','financier','closedOn','amount'],ls=['Name','Registration date','Registration number','Financier','Closed on','Amount'];let v=ks.map((k,j)=>prompt('Edit '+ls[j],x[k]??''));if(v.some(z=>z===null))return;ks.forEach((k,j)=>x[k]=k==='amount'?Number(v[j]):v[j]);x.editedAt=indiaStamp();localStorage.setItem('chappyClosedLoans',JSON.stringify(closedLoans));renderClosed()}
+function editClosedInvestment(i){let x=closedInvestments[i],ks=['provider','type','account','start','invested','interest','rate','monthly','paid','total'],ls=['Provider','Type','Account','Start date','Invested','Interest earned','Interest rate','Monthly payment','Payments made','Total amount'];let v=ks.map((k,j)=>prompt('Edit '+ls[j],x[k]??''));if(v.some(z=>z===null))return;ks.forEach((k,j)=>x[k]=['invested','interest','monthly','paid','total'].includes(k)?Number(v[j]):v[j]);x.editedAt=indiaStamp();localStorage.setItem('chappyClosedInvestments',JSON.stringify(closedInvestments));renderClosed()}
+function openLoan(){editId=null;document.getElementById('loanTitle').textContent='Add loan';document.getElementById('loanForm').reset();document.getElementById('loanModal').classList.add('show')}
+function editLoan(id){let l=db.loans.find(x=>x.id===id);editId=id;let f=document.getElementById('loanForm');Object.entries({...l,bajaj:l.bajaj?'yes':'no'}).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});document.getElementById('loanTitle').textContent='Edit loan';document.getElementById('loanModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.getElementById('loanForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));Object.assign(d,{total:+d.total,pending:+d.pending,emi:+d.emi,left:+d.left,months:+d.months,bajaj:d.bajaj==='yes'});if(editId){let i=db.loans.findIndex(x=>x.id===editId);db.loans[i]={...db.loans[i],...d}}else{d.id=Date.now();d.paid=0;db.loans.push(d)}store();render();closeModal('loanModal')});
+function openCredit(){let s=document.getElementById('creditLoan');s.innerHTML=db.loans.map(l=>`<option value="${l.id}">${esc(l.person)} — ${esc(l.name)}</option>`).join('');document.getElementById('creditForm').elements.date.value=new Date().toISOString().slice(0,10);document.getElementById('creditModal').classList.add('show')}
+document.getElementById('creditForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),l=db.loans.find(x=>x.id===+d.loan),a=+d.amount;if(d.type==='credit'){l.pending=Math.max(0,+(+l.pending-a).toFixed(2));l.left=Math.max(0,Math.ceil(l.pending/Math.max(1,l.emi)));db.ledger.push({date:d.date,loanId:l.id,name:l.name,entry:'Manual credit',debit:0,credit:a,pending:l.pending,note:d.note||'Manual repayment / adjustment'})}else{l.pending=+(+l.pending+a).toFixed(2);db.ledger.push({date:d.date,loanId:l.id,name:l.name,entry:'Charge added',debit:a,credit:0,pending:l.pending,note:d.note||'Additional amount added'})}store();render();closeModal('creditModal')});
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aa-financial-fy-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
+renderClosed();
+autoPost();render();
+</script></body></html>
